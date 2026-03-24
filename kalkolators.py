@@ -39,16 +39,15 @@ def vienads():
         result=num1*num2
     elif mathOp=='/':
         result=num1/num2
-    elif mathOp=='+/-':
-        result=num1*(-1)
-    elif mathOp=='x^2':
-        result=num1**2
-    elif mathOp=='√':
-        result=sqrt(num1)
     else:
         result=0
     e.delete(0, END)
     e.insert(0, str(result))
+    return 0
+def Clear():
+    e.delete(0, END)
+    num1=0
+    mathOp=''
     return 0
     
 btn0=Button(mansLogs, text='0', padx='40', pady='20', command=lambda:btn_click(0)) 
@@ -67,11 +66,11 @@ btnSub=Button(mansLogs, text='-', padx='40', pady='20' , command=lambda:btnComan
 btnReiz=Button(mansLogs, text='*', padx='40', pady='20' , command=lambda:btnComand('*'))
 btnZīm=Button(mansLogs, text='+/-', padx='40', pady='20' )
 btnEq=Button(mansLogs, text='=', padx='40', pady='20' , command=vienads)
-btnDel=Button(mansLogs, text='C', padx='40', pady='20' , command=lambda:e.delete(0, END))
+btnDel=Button(mansLogs, text='C', padx='40', pady='20', command=Clear)
 btnKv=Button(mansLogs, text='x^2', padx='40', pady='20')
 btnKs=Button(mansLogs, text='√', padx='40', pady='20')
 btnDal=Button(mansLogs, text='/', padx='40', pady='20' , command=lambda:btnComand('/'))
-btnDot=Button(mansLogs, text='.', padx='40', pady='20' , command=lambda:btn_click('.'))
+btnDot=Button(mansLogs, text='.', padx='40', pady='20' )
 
 btn0.grid(row=5, column=1)
 btn1.grid(row=4, column=0)
